@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Icon } from './Icon'
 import { DRAWER_NAV, LINKS } from '../data/site'
+import { PLAN_SLUG } from '../data/plan'
 
 interface DrawerProps {
   open: boolean
@@ -43,6 +44,15 @@ export function Drawer({ open, onClose }: DrawerProps) {
             {item.label}
           </Link>
         ))}
+        <Link
+          to={`/${PLAN_SLUG}/`}
+          onClick={onClose}
+          style={{ transitionDelay: open ? `${120 + DRAWER_NAV.length * 60}ms` : '0ms' }}
+          tabIndex={open ? 0 : -1}
+        >
+          <span>{String(DRAWER_NAV.length + 1).padStart(2, '0')}</span>
+          Plan 365
+        </Link>
       </nav>
       <div className="drawer__foot">
         <a href={LINKS.spotify} target="_blank" rel="noopener noreferrer" aria-label="Spotify" tabIndex={open ? 0 : -1}>
