@@ -70,11 +70,9 @@ export function Header({ stuck, hidden, drawerOpen, onToggleDrawer }: HeaderProp
         </Link>
 
         <nav className="nav" aria-label="Principal">
-          {!isHome && (
-            <Link to={`/${PLAN_SLUG}/`} className="nav__l">
-              Plan 365
-            </Link>
-          )}
+          <Link to={`/${PLAN_SLUG}/`} className="nav__l">
+            Plan 365
+          </Link>
           {NAV.map((item) => (
             <Link
               key={item.hash}
